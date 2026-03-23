@@ -5,6 +5,7 @@ RUN set -ex && \
     apt-get install -y \
         ack-grep \
         build-essential \
+        curl \
         file \
         gh \
         git \
@@ -15,3 +16,5 @@ RUN set -ex && \
 ENV HOME_DIR /home/develop
 
 WORKDIR ${HOME_DIR}
+
+RUN curl -fSsL https://claude.ai/install.sh | bash
