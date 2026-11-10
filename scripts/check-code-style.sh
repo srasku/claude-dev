@@ -3,7 +3,16 @@
 # variables.
 # shellcheck disable=SC2086
 
-SCM_DIR=$(dirname "$0")/scm/hg
+get_scm_dir()
+{
+    if [ -e .git ]; then
+        echo "$(dirname "$0")"/scm/git
+    else
+        echo "$(dirname "$0")"/scm/hg
+    fi
+}
+SCM_DIR=$(get_scm_dir)
+
 ALL_FILES=$("${SCM_DIR}/ls-files.sh")
 SH_FILES=$("${SCM_DIR}/ls-files.sh" | grep '\.sh$' | tr '\n' ' ')
 
