@@ -13,8 +13,8 @@ get_scm_dir()
 }
 SCM_DIR=$(get_scm_dir)
 
-ALL_FILES=$("${SCM_DIR}/ls-files.sh")
-SH_FILES=$("${SCM_DIR}/ls-files.sh" | grep '\.sh$' | tr '\n' ' ')
+ALL_FILES=$("${SCM_DIR}/ls-files")
+SH_FILES=$(echo ${ALL_FILES} | xargs file | grep "shell script" | cut -d: -f1)
 
-scripts/check-whitespace.sh ${ALL_FILES}
+scripts/check-whitespace ${ALL_FILES}
 shellcheck ${SH_FILES}

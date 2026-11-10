@@ -5,6 +5,7 @@ RUN set -ex && \
     apt-get install -y \
         ack-grep \
         build-essential \
+        file \
         gh \
         git \
         gdb \
