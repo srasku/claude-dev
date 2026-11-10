@@ -17,3 +17,11 @@
 - Before making significant revisions to an existing plan file, rename the old
   plan first (e.g. `mv clever-seeking-lighthouse.md prev-clever-seeking-lighthouse.md`)
   so the user can diff the two versions.
+
+## Commits
+
+- Keep commits small. Each one should do one thing and be easy to review.
+- Put dependency changes, such as the `Dockerfile`, in their own commit first,
+  unless only one commit needs the dependency.
+- Work in small steps. Don't build everything and split it up afterwards.
+- If a change is going past about 200 lines, stop and propose how to split it.
