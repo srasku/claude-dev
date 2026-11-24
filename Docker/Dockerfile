@@ -10,6 +10,7 @@ RUN set -ex && \
         gh \
         git \
         gdb \
+        jq \
         mercurial \
         shellcheck
 
